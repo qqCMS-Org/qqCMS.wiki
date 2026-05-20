@@ -42,15 +42,20 @@ In Dokploy, open the application → **Environment** tab. Add all required varia
 | Variable | Description | Example |
 |---|---|---|
 | `JWT_SECRET` | JWT signing secret, min 32 chars | `a-very-long-random-string` |
-| `CORS_ORIGINS` | Comma-separated admin + web URLs | `https://admin.yoursite.com,https://yoursite.com` |
-| `ADMIN_LOGIN` | Admin username | `admin` |
 | `PUBLIC_API_URL` | Public browser-accessible API URL | `https://api.yoursite.com` |
-| `PUBLIC_CLIENT_URL` | Public web service URL (for rebuild webhook) | `https://yoursite.com` |
-| `REVALIDATE_SECRET` | Shared secret for rebuild webhooks | `some-random-secret` |
+
+**Optional variables (have defaults):**
+
+| Variable | Description | Default |
+|---|---|---|
+| `ADMIN_LOGIN` | Admin username | `admin` |
+| `CORS_ORIGINS` | Comma-separated admin + web URLs | `http://localhost:3001` |
+| `PUBLIC_CLIENT_URL` | Public web service URL (for rebuild webhook) | `http://localhost:3001` |
+| `REVALIDATE_SECRET` | Shared secret for rebuild webhooks | _(empty)_ |
 
 [IMAGE: Dokploy environment variables tab with all required fields filled in]
 
-> **Do not use `${ADMIN_PASSWORD_HASH}` interpolation syntax** for the admin password hash. Bcrypt hashes contain `$` characters that Docker Compose misinterprets as variable references. Set `ADMIN_PASSWORD_HASH` directly as a plain value in the Dokploy environment editor.
+> For production, always set `CORS_ORIGINS`, `PUBLIC_CLIENT_URL`, and `REVALIDATE_SECRET` even though they are technically optional.
 
 ### Step 3 — Assign Domains
 
@@ -81,10 +86,13 @@ Click **Deploy** in Dokploy. It will:
 On the first deployment the API auto-generates an admin password and prints it to stdout. Open the **Logs** tab for the `api` service and look for:
 
 ```
-[qqCMS] Admin account created. Password: xK9mP2...
+ℹ️  [INFO ] Admin credentials generated (first run):
+ℹ️  [INFO ]   Login:    admin
+ℹ️  [INFO ]   Password: xK9mP2...
+ℹ️  [INFO ] Save them now — they will not be shown again.
 ```
 
-Copy this password and log in at `https://admin.yoursite.com`.
+Copy the password and log in at `https://admin.yoursite.com`.
 
 [IMAGE: Dokploy logs tab with the auto-generated admin password line highlighted]
 
@@ -154,7 +162,7 @@ docker compose up -d --build
 ### 3. Get admin password
 
 ```bash
-docker compose logs api | grep "Admin account created"
+docker compose logs api | grep "Admin credentials generated"
 ```
 
 ### 4. Update
