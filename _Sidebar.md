@@ -6,6 +6,7 @@
 - [Getting Started](Getting-Started)
 - [Configuration](Configuration)
 - [Deployment](Deployment)
+- [Testing](Testing)
 
 **Admin Panel**
 - [Admin Panel Overview](Admin-Panel)
