@@ -2,7 +2,7 @@
 
 The admin panel is your central hub for managing all site content. It runs at **http://localhost:3001** (or your configured domain).
 
-[IMAGE: Full admin panel dashboard with sidebar navigation visible]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/b3913b9e-4f5a-48f5-8fbb-792568ed3b67" />
 
 ---
 
@@ -21,7 +21,7 @@ The left sidebar gives access to all sections:
 | **Languages** | Configure multilingual support |
 | **Settings** | Site-wide settings and admin password |
 
-[IMAGE: Admin sidebar with all sections labeled]
+<img width="175" alt="image" src="https://github.com/user-attachments/assets/3b455dfa-6bee-4c22-a5a9-1423a0c4df21" />
 
 ---
 
@@ -29,7 +29,7 @@ The left sidebar gives access to all sections:
 
 The dashboard shows a summary of your site: number of published pages, media files, languages, and recent activity.
 
-[IMAGE: Dashboard page with stats cards]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/b3913b9e-4f5a-48f5-8fbb-792568ed3b67" />
 
 ---
 
@@ -39,7 +39,7 @@ The dashboard shows a summary of your site: number of published pages, media fil
 - Your session persists for **7 days** via a secure httpOnly cookie.
 - To log out, click your avatar or the logout button in the top-right corner.
 
-[IMAGE: Top bar with user menu showing logout option]
+<img width="478" alt="image" src="https://github.com/user-attachments/assets/b2e90ac3-ec7a-4d68-a540-a12d46ac5c83" />
 
 ---
 
@@ -47,7 +47,7 @@ The dashboard shows a summary of your site: number of published pages, media fil
 
 The admin panel supports **light** and **dark** themes. Toggle between them using the theme switcher in the top bar.
 
-[IMAGE: Theme switcher showing light and dark options]
+<img width="483" alt="image" src="https://github.com/user-attachments/assets/5375c2a1-cccf-486d-8f9e-a828a0b82489" />
 
 ---
 
