@@ -3,8 +3,7 @@
 qqCMS has full multilingual support. Every page can be translated into any number of languages, and the public site routes visitors automatically based on their browser preferences.
 
 Navigate to **Languages** in the sidebar.
-
-[IMAGE: Languages list showing language codes, labels, and active/inactive toggles]
+<img width="600" src="https://github.com/user-attachments/assets/c40be32e-9659-4c28-b038-084ba2a21744" />
 
 ---
 
@@ -24,7 +23,7 @@ Navigate to **Languages** in the sidebar.
 3. Enter the **label** — the human-readable name shown in the language switcher, e.g. `English`, `Русский`, `Deutsch`.
 4. Click **Add**.
 
-[IMAGE: Add language form with code and label fields]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/35c9439c-915d-4240-95ea-b4e473b9d973" />
 
 After adding a language, every existing page will have an empty translation slot for it. Fill in the translations in the [page editor](Managing-Pages).
 
@@ -37,7 +36,7 @@ Toggle the **Active** switch next to any language to show or hide it on the publ
 - **Active** — the language appears in the public site's language switcher and its URLs are reachable.
 - **Inactive** — the language is hidden from visitors but its translation data is preserved.
 
-[IMAGE: Languages list with Active toggle switches, one language shown as inactive]
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/d4042699-200d-4800-8277-98e029e77e7c" />
 
 ---
 
