@@ -42,8 +42,6 @@ When a visitor opens the root URL (`/`):
 3. It redirects (302) to `/{matched-lang}/{homepage-slug}`.
 4. If no match — redirects to the default language (first active language).
 
-[IMAGE: Browser address bar showing /en/about after automatic language redirect]
-
 ---
 
 ## Language Switcher
@@ -53,8 +51,6 @@ The public site header contains a language switcher showing all active languages
 ```
 /en/about  →  /ru/about
 ```
-
-[IMAGE: Public site header with language switcher dropdown open showing available languages]
 
 ---
 
@@ -96,7 +92,5 @@ bun run dev --cwd apps/web
 
 - **Development:** http://localhost:3002
 - **Production:** your configured domain
-
-[IMAGE: Public site home page rendered in a browser with navigation, page content, and language switcher]
 
 ---
