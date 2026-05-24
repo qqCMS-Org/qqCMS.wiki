@@ -100,15 +100,3 @@ bun run dev --cwd apps/web
 [IMAGE: Public site home page rendered in a browser with navigation, page content, and language switcher]
 
 ---
-
-## On Render.com
-
-Render.com provides a **deploy hook URL** per service. To trigger auto-deploys on content publish:
-
-1. Copy the deploy hook URL from your Render service settings.
-2. Set `PUBLIC_CLIENT_URL` on the API to this deploy hook URL.
-3. Set `REVALIDATE_SECRET` to any shared secret on both services.
-
-Every time you publish a page, the API calls the deploy hook and Render rebuilds the static site.
-
-[IMAGE: Render.com deploy hook URL field in service settings]
