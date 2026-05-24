@@ -24,6 +24,17 @@ Admin credentials are stored in the database, not in environment variables.
 | `ADMIN_RESET_KEY` | Operational one-time reset trigger. When the non-empty value changes, startup deletes current credentials, generates a new password, prints it to logs, and stores the applied key. | `""` |
 
 > The admin login is always initialized as `admin` on first run or reset. The password is auto-generated and printed to the API stdout once. After login, the admin UI forces a password change before normal work is available.
+>
+> In Dokploy, read this password from the live `api` container logs. The deployment/build log may finish before the application startup output is shown.
+
+Operational reset flow:
+
+1. Set `ADMIN_RESET_KEY` to a new non-empty value.
+2. Redeploy the application.
+3. Open the `api` container logs and copy the generated password.
+4. Sign in as `admin` and complete the mandatory password change.
+
+If you want to reuse the same reset key later, first deploy once with `ADMIN_RESET_KEY=` so the stored last-applied key becomes empty again.
 
 ### Optional Variables
 
@@ -38,6 +49,14 @@ Admin credentials are stored in the database, not in environment variables.
 | `DEBUG` | Enable verbose debug logging. | `false` |
 | `COOKIE_DOMAIN` | Shared cookie domain for cross-subdomain auth, for example `.example.com`. Leave empty for localhost or single-host setups. | `""` |
 | `COOKIE_SECURE` | Whether auth cookies require HTTPS transport. Keep `true` on HTTPS deployments. Set `false` only for temporary HTTP-only deployments. | `true` in production, otherwise `false` |
+
+If the admin and API run on Dokploy sibling subdomains, set `COOKIE_DOMAIN` to the shared parent domain. Example:
+
+```env
+COOKIE_DOMAIN=.54.36.179.215.nip.io
+```
+
+If that environment is still plain HTTP, set `COOKIE_SECURE=false` temporarily or the browser will ignore the auth cookie.
 
 ---
 

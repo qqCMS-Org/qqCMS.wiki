@@ -89,7 +89,7 @@ Click **Deploy** in Dokploy. It will:
 
 ### Step 5 — Get the Admin Password
 
-On the first deployment the API auto-generates an admin password and prints it to stdout. Open the **Logs** tab for the `api` service and look for:
+On the first deployment the API auto-generates an admin password and prints it to stdout. Open the **Logs** tab for the application, select the `api` container, and look for:
 
 ```
 ℹ️  [INFO ] Admin credentials generated (first run):
@@ -103,18 +103,35 @@ Copy the password and log in at `https://admin.yoursite.com`.
 [IMAGE: Dokploy logs tab with the auto-generated admin password line highlighted]
 
 > After logging in, go to **Settings → Change password** to set a permanent password.
+>
+> In Dokploy, prefer the live container **Logs** tab over the deployment/build log. The password is emitted by the running `api` container during startup, so it may not appear in the build output.
 
 ### Step 6 — Reset Admin Credentials Without Shell Access
 
 If the password is lost, you do not need shell access to the container:
 
-1. Open the Dokploy environment variables for the `api` service.
+1. Open the Dokploy environment variables for the application.
 2. Set `ADMIN_RESET_KEY` to a new non-empty value.
-3. Redeploy the `api` service.
-4. Read the newly generated password from the API startup logs.
-5. Log in and complete the forced password change flow.
+3. Ensure your `docker-compose.yml` passes `ADMIN_RESET_KEY` into the `api` service environment. If the compose file does not map that variable, changing it in Dokploy UI alone will not reach the container.
+4. Redeploy the compose application.
+5. Open the live **Logs** tab, select the `api` container, and read the newly generated password from startup logs.
+6. Log in and complete the forced password change flow.
 
 If you want to reuse the same reset key value later, first set `ADMIN_RESET_KEY=` and redeploy once. That persists an empty last-applied key so the same non-empty value can trigger a future reset again.
+
+For sibling subdomains such as `admin.<host>.nip.io` and `api.<host>.nip.io`, also set:
+
+```env
+COOKIE_DOMAIN=.<host>.nip.io
+```
+
+If Dokploy is still exposed only over plain HTTP, also set:
+
+```env
+COOKIE_SECURE=false
+```
+
+Without these cookie settings, login may appear to succeed but the browser will not keep the auth cookie, so the forced password change flow will fail immediately after sign-in.
 
 ### Step 7 — Updating to a New Version
 
