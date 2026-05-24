@@ -48,16 +48,8 @@ Drag items by the handle on the left to reorder them. The order is saved automat
 
 ## Deleting an Item
 
-Click the delete icon on the row and confirm.
+Click the delete icon on the row.
 
-[IMAGE: Delete confirmation for a navigation item]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/f7361778-b6a2-4fd6-8251-e5e40b0e87d3" />
 
 ---
-
-## Multilingual Labels
-
-Each navigation item's label is stored per language. When adding or editing an item, you will see a text field for each language configured in [Languages](Languages).
-
-[IMAGE: Label fields showing EN, RU, ET language tabs for entering translated link text]
-
-The public site displays the label in the visitor's current language.
