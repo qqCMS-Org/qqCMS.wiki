@@ -24,12 +24,16 @@ All three are built from a single multi-target `Dockerfile` using the monorepo c
 
 ### Step 1 — Create a Compose Application
 
-1. Open Dokploy → **Applications** → **Create Application** → choose **Compose**.
-2. Set the **repository** to `qqCMS-Org/qqCMS`.
-3. Set the **branch** to your deployment branch (e.g. `main`).
-4. Set the **Compose path** to `docker-compose.yml`.
+Dokploy usually lists repositories that are available through your connected Git provider. In practice, the simplest setup is to deploy from your own fork of qqCMS.
 
-[IMAGE: Dokploy compose application creation screen with repository and branch fields filled in]
+1. Fork `qqCMS-Org/qqCMS` into your own GitHub account or organization.
+2. Connect that GitHub account or organization to Dokploy.
+3. Open Dokploy → **Applications** → **Create Application** → choose **Compose**.
+4. Select your fork as the **repository**.
+5. Set the **branch** to your deployment branch (e.g. `main`).
+6. Set the **Compose path** to `docker-compose.yml`.
+
+If your Dokploy installation supports importing a public upstream repository directly, you can use `qqCMS-Org/qqCMS` without a fork. The fork-based flow is still recommended because it also makes future updates and auto-deploy setup more predictable.
 
 ### Step 2 — Set Environment Variables
 
@@ -55,8 +59,6 @@ In Dokploy, open the application → **Environment** tab. Add all required varia
 | `COOKIE_DOMAIN` | Shared cookie domain for cross-subdomain auth | _(empty)_ |
 | `COOKIE_SECURE` | Require HTTPS for auth cookies | `true` in production, otherwise `false` |
 
-[IMAGE: Dokploy environment variables tab with all required fields filled in]
-
 > For production, always set `CORS_ORIGINS`, `PUBLIC_CLIENT_URL`, and `REVALIDATE_SECRET` even though they are technically optional.
 >
 > If `admin` and `api` use different subdomains, also set `COOKIE_DOMAIN` to the shared parent domain. Example: `.example.com`.
@@ -73,8 +75,6 @@ In Dokploy, open each service and assign a domain via the **Domains** tab. Traef
 | `admin` | `admin.yoursite.com` |
 | `web` | `yoursite.com` |
 
-[IMAGE: Dokploy domains tab showing three services each with their domain configured]
-
 After assigning domains, make sure `CORS_ORIGINS` and `PUBLIC_API_URL` match the real HTTPS URLs.
 
 ### Step 4 — Deploy
@@ -84,8 +84,6 @@ Click **Deploy** in Dokploy. It will:
 2. Run `docker compose up --build` with the env vars you set (including passing `PUBLIC_API_URL` as a build arg).
 3. Build all three images — takes 2–5 minutes on first run.
 4. Start the containers.
-
-[IMAGE: Dokploy deploy log showing build progress for all three services]
 
 ### Step 5 — Get the Admin Password
 
@@ -99,8 +97,6 @@ On the first deployment the API auto-generates an admin password and prints it t
 ```
 
 Copy the password and log in at `https://admin.yoursite.com`.
-
-[IMAGE: Dokploy logs tab with the auto-generated admin password line highlighted]
 
 > After logging in, go to **Settings → Change password** to set a permanent password.
 >
@@ -135,12 +131,15 @@ Without these cookie settings, login may appear to succeed but the browser will 
 
 ### Step 7 — Updating to a New Version
 
-1. Open the application in Dokploy.
-2. Click **Redeploy** (or configure auto-deploy on push in the **Git** tab).
+If you deployed from your own fork, pull upstream changes into that fork first, then update Dokploy.
+
+1. Sync your fork with the latest changes from `qqCMS-Org/qqCMS`.
+2. Push the updated branch to the fork used by Dokploy.
+3. Open the application in Dokploy.
+4. Click **Redeploy**.
+5. Optional: if Dokploy watches your fork, enable auto-deploy on push in the **Git** tab.
 
 Dokploy rebuilds the images and restarts the containers. Volumes are preserved.
-
-[IMAGE: Dokploy redeploy button on the application overview page]
 
 ---
 
