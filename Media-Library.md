@@ -4,7 +4,7 @@ The Media Library is where you upload and manage all files used in your site —
 
 Navigate to **Media** in the sidebar.
 
-[IMAGE: Media Library grid view showing uploaded images and files with names and sizes]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/931c3f74-9fea-4100-b367-003b64d8ccc2" />
 
 ---
 
@@ -14,11 +14,11 @@ Navigate to **Media** in the sidebar.
 2. Select one or more files from your device.
 3. The files upload immediately and appear in the library.
 
-[IMAGE: Upload button and the file picker dialog]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/1e0e7a46-5732-41a4-a80b-f4065152a813" />
 
 Alternatively, you can drag and drop files directly onto the library grid.
 
-[IMAGE: Drag-and-drop zone highlighted while a file is being dragged over it]
+<img width="349" alt="image" src="https://github.com/user-attachments/assets/5ef75770-ee6c-455e-b0ff-ff492ae36f6b" />
 
 ### Allowed File Types
 
@@ -33,7 +33,7 @@ Alternatively, you can drag and drop files directly onto the library grid.
 
 Maximum file size is **10 MB** per file. Files exceeding this limit are rejected with an error message.
 
-[IMAGE: Error toast message showing file size exceeded]
+<img width="343" alt="image" src="https://github.com/user-attachments/assets/98ed23e8-f5b7-4dc6-abcc-67be1cf5a3a1" />
 
 ---
 
@@ -44,11 +44,11 @@ Files are displayed in a grid. Each tile shows:
 - File name
 - File size
 
-[IMAGE: Grid tile for an image file showing thumbnail, name, and size]
+<img width="167" alt="image" src="https://github.com/user-attachments/assets/a15b2001-41ea-4dcc-9935-bba9bec7b6d0" />
 
 Click any tile to open the file details panel, where you can see the full URL and copy it.
 
-[IMAGE: File detail panel on the right side showing URL, dimensions, and copy button]
+<img width="600"z alt="image" src="https://github.com/user-attachments/assets/c0d10f82-449d-4b04-a1cb-264a0ae70bb0" />
 
 ---
 
@@ -56,7 +56,7 @@ Click any tile to open the file details panel, where you can see the full URL an
 
 When editing a page or a collection entry with a rich-text or media field, click the **Image** button in the TipTap toolbar (or the media field picker). A compact media picker opens inside the editor.
 
-[IMAGE: Media picker modal inside the TipTap editor with file grid]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/4c2e9b7c-f6db-4406-b9d4-7023ec37803f" />
 
 Select a file to insert it. The public URL is stored in the content, and the file is served at `/uploads/<uuid>.<ext>`.
 
@@ -66,11 +66,10 @@ Select a file to insert it. The public URL is stored in the content, and the fil
 
 1. Click the file tile to open the detail panel.
 2. Click **Delete**.
-3. Confirm in the dialog.
 
 > Deleting a file removes it from disk and the database. Any content that references the deleted file's URL will show a broken image. Make sure the file is not in use before deleting.
 
-[IMAGE: Delete confirmation dialog for a media file]
+<img width="165" alt="image" src="https://github.com/user-attachments/assets/1886a674-b7bf-4e06-afe6-8f0cc2140d21" />`
 
 ---
 
