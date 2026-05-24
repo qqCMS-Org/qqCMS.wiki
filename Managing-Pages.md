@@ -8,7 +8,7 @@ Pages are the primary content unit in qqCMS. Each page has a URL slug, optional 
 
 Navigate to **Pages** in the sidebar to see all pages.
 
-[IMAGE: Pages list showing page titles, slugs, status badges, and action buttons]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/bb773199-1627-416e-9f60-762e3f08e62d" />
 
 The list shows:
 - **Title** — from the first configured language
@@ -25,7 +25,7 @@ The list shows:
 3. Optionally check **Set as homepage** if this should be the landing page.
 4. Click **Create**.
 
-[IMAGE: New page dialog with slug field and homepage checkbox]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/b9b8992f-89b0-4699-b3ce-a188e24c4e4f" />
 
 > The page is created with `draft` status. No content is saved yet — you must add translations next.
 
@@ -35,13 +35,13 @@ The list shows:
 
 Click the page title or the edit icon to open the page editor.
 
-[IMAGE: Page editor with language tabs at the top and TipTap editor below]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/64c24d32-7d33-499f-ac4a-7ceaa975ba3f" />
 
 ### Language Tabs
 
 The top of the editor shows a tab for each configured language. Click a tab to switch to editing that language's translation.
 
-[IMAGE: Language tabs showing EN, RU, ET tabs]
+<img width="462" alt="image" src="https://github.com/user-attachments/assets/3065eb9d-0fc0-4285-81c4-65ba5108b2cc" />
 
 ### Fields
 
@@ -61,11 +61,11 @@ The content editor supports:
 - Inline images (from the Media Library)
 - Links
 
-[IMAGE: TipTap toolbar with formatting buttons highlighted]
+<img width="465" alt="image" src="https://github.com/user-attachments/assets/1bc0e260-3f74-43bf-9dd6-aaee013a286b" />
 
 To insert an image, click the **Image** button in the toolbar. A media picker opens where you can select an existing file or upload a new one.
 
-[IMAGE: Media picker modal showing uploaded images grid]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/331eea7a-db33-4851-9bee-13b31decda99" />
 
 ---
 
@@ -77,13 +77,13 @@ qqCMS uses a **draft/publish** model. Content changes are saved as a draft and o
 
 Click **Save draft** to save your current work without publishing. The page status changes to `Has Draft` (or stays `Draft` if never published).
 
-[IMAGE: Save draft button and status indicator]
+<img width="231" alt="image" src="https://github.com/user-attachments/assets/d1acbc3a-9c85-4b4b-8bc8-f7a5a26aa312" />
 
 ### Publishing
 
 Click **Publish** to promote the draft to live content. The public site automatically rebuilds after publishing.
 
-[IMAGE: Publish button with confirmation]
+<img width="227" alt="image" src="https://github.com/user-attachments/assets/2725d726-f4fc-4c5a-9ea4-424966b4f4a3" />
 
 > Publishing triggers a rebuild webhook to the public website. The static site will regenerate within seconds to a minute depending on your hosting.
 
@@ -91,7 +91,7 @@ Click **Publish** to promote the draft to live content. The public site automati
 
 If you want to revert to the last published version, click **Discard draft**. All unpublished changes are lost.
 
-[IMAGE: Discard draft button with warning dialog]
+<img width="227" alt="image" src="https://github.com/user-attachments/assets/2725d726-f4fc-4c5a-9ea4-424966b4f4a3" />
 
 ---
 
@@ -105,7 +105,7 @@ Any page can be designated as the homepage. When a visitor opens the root URL (`
 
 Only one page can be the homepage at a time. Setting a new homepage automatically removes the flag from the previous one.
 
-[IMAGE: Page settings panel with homepage toggle enabled]
+<img width="228" alt="image" src="https://github.com/user-attachments/assets/68283bd4-e2df-48a1-ac00-16c96d774edb" />
 
 ---
 
@@ -127,4 +127,4 @@ Only one page can be the homepage at a time. Setting a new homepage automaticall
 
 > Deleting a page removes all its translations permanently. This action cannot be undone.
 
-[IMAGE: Delete confirmation dialog for a page]
+<img width="230" alt="image" src="https://github.com/user-attachments/assets/63e82fed-45df-45c9-a310-230826b50257" />
