@@ -3,6 +3,7 @@
 qqCMS has full multilingual support. Every page can be translated into any number of languages, and the public site routes visitors automatically based on their browser preferences.
 
 Navigate to **Languages** in the sidebar.
+
 <img width="600" src="https://github.com/user-attachments/assets/c40be32e-9659-4c28-b038-084ba2a21744" />
 
 ---
