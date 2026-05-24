@@ -4,7 +4,7 @@ The Settings section contains site-wide configuration and admin account manageme
 
 Navigate to **Settings** in the sidebar.
 
-[IMAGE: Settings page with sections for site options and account management]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/9d558fcd-067d-40a4-b838-24651470a54f" />
 
 ---
 
@@ -18,7 +18,7 @@ To change the admin panel password:
 4. Enter a **new password** and confirm it.
 5. Click **Update password**.
 
-[IMAGE: Change password form with current password, new password, and confirm password fields]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/aad7ddd9-09c1-4412-8c2a-a3439579db2b" />
 
 > Passwords are stored as bcrypt hashes — neither the plaintext password nor the hash is written to the database. The hash is stored in the environment and the comparison happens entirely on the server.
 
@@ -28,7 +28,7 @@ To change the admin panel password:
 
 This section stores key-value options that apply to the whole site, such as the site name or default metadata.
 
-[IMAGE: Site settings form with text fields for site name and other options]
+<img width="600" src="https://github.com/user-attachments/assets/8d12f41c-f227-481c-953f-c4ecd84fe13d" />
 
 Changes are saved immediately and trigger a public site rebuild so the new values are reflected in the static HTML.
 
@@ -40,6 +40,6 @@ If the public site seems out of date, you can trigger a manual rebuild from Sett
 
 Click **Trigger rebuild** to send a rebuild webhook to the public site.
 
-[IMAGE: Trigger rebuild button with a spinner shown while rebuild is in progress]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/b98fd7f8-5318-424b-84cf-142b08579840" />
 
 > This does the same thing as publishing a page — it calls the `/api/revalidate` endpoint on the public site (`apps/web`). The static site regenerates and serves fresh content within seconds to a minute.
