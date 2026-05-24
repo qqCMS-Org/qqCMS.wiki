@@ -41,21 +41,13 @@ Toggle the **Active** switch next to any language to show or hide it on the publ
 
 ---
 
-## Reordering Languages
-
-Drag languages to change their order. The **first active language** in the list is the default that users fall back to when their browser language is not matched.
-
-[IMAGE: Language row being dragged to reorder with drag handle visible]
-
----
-
 ## Deleting a Language
 
-Click the delete icon next to a language and confirm.
+Click the delete icon next to a language.
 
 > **Warning:** Deleting a language removes all translation records for that language across all pages and collections. This action cannot be undone.
 
-[IMAGE: Delete confirmation dialog for a language with warning about translation data loss]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/229795a7-8a22-4237-9aca-dcf4cc8d954e" />
 
 ---
 
@@ -69,4 +61,4 @@ When a visitor opens the root URL (`/`):
 
 The language switcher in the public site header allows visitors to manually switch to another active language at any time.
 
-[IMAGE: Public site header showing language switcher dropdown with available languages]
+<img width="106" alt="image" src="https://github.com/user-attachments/assets/a535c28e-5752-43ab-a39b-5521766a5c04" />
