@@ -79,7 +79,7 @@ Or run all at once with Turborepo:
 bun run dev
 ```
 
-[IMAGE: Three terminal windows running the dev servers side by side]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/6417957c-1db8-4ca1-a8c5-d15b8053cf04" />
 
 ---
 
@@ -90,7 +90,7 @@ bun run dev
 3. Enter the login from `ADMIN_LOGIN` (default: `admin`) and the auto-generated password printed in the API log.
 4. Click **Sign in**.
 
-[IMAGE: Admin panel login page with username and password fields]
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/f1e7afa7-9078-4237-8d7e-239e7f0d6452" />
 
 > **Tip:** After logging in for the first time, go to **Settings → Change password** to set your own password.
 
@@ -102,8 +102,7 @@ The public site runs at **http://localhost:3002**.
 
 On first visit it redirects based on your browser's `Accept-Language` header and the languages configured in the admin panel. If no languages are configured yet, add one first — see [Languages](Languages).
 
-[IMAGE: Public site home page shown in a browser]
-
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/68126545-10a0-4738-a15b-3fba02e34b7f" />
 ---
 
 ## Next Steps
