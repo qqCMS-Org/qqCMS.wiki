@@ -37,7 +37,7 @@ Toggle the **Active** switch next to any language to show or hide it on the publ
 - **Active** — the language appears in the public site's language switcher and its URLs are reachable.
 - **Inactive** — the language is hidden from visitors but its translation data is preserved.
 
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/d4042699-200d-4800-8277-98e029e77e7c" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/d4042699-200d-4800-8277-98e029e77e7c" />
 
 ---
 
