@@ -2,7 +2,7 @@
 
 **qqCMS** is a lightweight, type-safe, multilingual headless CMS built on a modern stack (Bun, Astro, Elysia, Drizzle ORM). It ships with an admin panel, a public website engine, and a REST API — all in one monorepo.
 
-<img width="2559" height="1439" alt="admin-dashboard" src="https://github.com/user-attachments/assets/fad385dc-d803-4fd6-acf8-95aff5abd04b" />
+<img width="600" alt="admin-dashboard" src="https://github.com/user-attachments/assets/fad385dc-d803-4fd6-acf8-95aff5abd04b" />
 
 ---
 
