@@ -17,11 +17,13 @@ These must be present at startup. The server will throw and refuse to start if a
 
 ### Admin Credentials
 
+Admin credentials are stored in the database, not in environment variables.
+
 | Variable | Description | Default |
 |---|---|---|
-| `ADMIN_LOGIN` | Admin username used to seed the first account on first run. | `admin` |
+| `ADMIN_RESET_KEY` | Operational one-time reset trigger. When the non-empty value changes, startup deletes current credentials, generates a new password, prints it to logs, and stores the applied key. | `""` |
 
-> The admin password is **auto-generated on first run** and printed to the API stdout. Copy it from the logs. To change it later, use **Settings → Change password** in the admin panel.
+> The admin login is always initialized as `admin` on first run or reset. The password is auto-generated and printed to the API stdout once. After login, the admin UI forces a password change before normal work is available.
 
 ### Optional Variables
 
@@ -34,6 +36,8 @@ These must be present at startup. The server will throw and refuse to start if a
 | `PORT` | Port the API listens on. | `3000` |
 | `RUN_MIGRATIONS_ON_STARTUP` | Run DB migrations automatically at startup. Disable for multi-instance deploys. | `false` |
 | `DEBUG` | Enable verbose debug logging. | `false` |
+| `COOKIE_DOMAIN` | Shared cookie domain for cross-subdomain auth, for example `.example.com`. Leave empty for localhost or single-host setups. | `""` |
+| `COOKIE_SECURE` | Whether auth cookies require HTTPS transport. Keep `true` on HTTPS deployments. Set `false` only for temporary HTTP-only deployments. | `true` in production, otherwise `false` |
 
 ---
 
@@ -58,6 +62,8 @@ Leave `DATABASE_URL` unset. The API creates a local PostgreSQL-compatible databa
 
 This is the recommended mode for development and single-server deployments.
 
+If the admin and API run on different subdomains, set `COOKIE_DOMAIN` to their shared parent domain so the auth cookie is visible to both hosts.
+
 ### PostgreSQL (production)
 
 Set `DATABASE_URL` to a standard connection string:
@@ -76,7 +82,7 @@ A ready-to-copy template lives at `apps/api/.env.example`:
 
 ```env
 # Admin credentials
-ADMIN_LOGIN=admin
+ADMIN_RESET_KEY=
 
 # Debug logging
 DEBUG=false
@@ -96,6 +102,12 @@ CORS_ORIGINS=http://localhost:3001,http://localhost:3002
 # Optional: public site URL for rebuild webhooks
 # PUBLIC_CLIENT_URL=http://localhost:3002
 # REVALIDATE_SECRET=your-revalidate-secret
+
+# Optional: cross-subdomain auth cookie scope
+# COOKIE_DOMAIN=.example.com
+
+# Optional: disable secure cookies for temporary HTTP-only deployments
+# COOKIE_SECURE=false
 ```
 
 ---
@@ -105,4 +117,5 @@ CORS_ORIGINS=http://localhost:3001,http://localhost:3002
 - Never commit `.env` to version control — it is in `.gitignore` by default.
 - Use a strong, random `JWT_SECRET` — at least 32 characters.
 - In production, set `CORS_ORIGINS` to your actual HTTPS domains only.
-- The bcrypt password hash for the admin contains `$` characters — avoid using shell variable interpolation when setting `ADMIN_PASSWORD_HASH` in Docker Compose. Set it directly in your deployment platform's environment configuration instead.
+- If the admin and API live on different subdomains, set `COOKIE_DOMAIN` to the shared parent domain.
+- If a preview or temporary Dokploy setup is exposed only over plain HTTP, set `COOKIE_SECURE=false` or the browser will ignore the auth cookie.

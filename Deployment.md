@@ -48,14 +48,20 @@ In Dokploy, open the application → **Environment** tab. Add all required varia
 
 | Variable | Description | Default |
 |---|---|---|
-| `ADMIN_LOGIN` | Admin username | `admin` |
 | `CORS_ORIGINS` | Comma-separated admin + web URLs | `http://localhost:3001` |
 | `PUBLIC_CLIENT_URL` | Public web service URL (for rebuild webhook) | `http://localhost:3001` |
 | `REVALIDATE_SECRET` | Shared secret for rebuild webhooks | _(empty)_ |
+| `ADMIN_RESET_KEY` | Set a new non-empty value to force admin credential regeneration on startup | `""` |
+| `COOKIE_DOMAIN` | Shared cookie domain for cross-subdomain auth | _(empty)_ |
+| `COOKIE_SECURE` | Require HTTPS for auth cookies | `true` in production, otherwise `false` |
 
 [IMAGE: Dokploy environment variables tab with all required fields filled in]
 
 > For production, always set `CORS_ORIGINS`, `PUBLIC_CLIENT_URL`, and `REVALIDATE_SECRET` even though they are technically optional.
+>
+> If `admin` and `api` use different subdomains, also set `COOKIE_DOMAIN` to the shared parent domain. Example: `.example.com`.
+>
+> If the deployment is exposed only over plain HTTP, set `COOKIE_SECURE=false` temporarily. Otherwise the browser will ignore the auth cookie and login/password reset flows will appear broken.
 
 ### Step 3 — Assign Domains
 
@@ -98,7 +104,19 @@ Copy the password and log in at `https://admin.yoursite.com`.
 
 > After logging in, go to **Settings → Change password** to set a permanent password.
 
-### Step 6 — Updating to a New Version
+### Step 6 — Reset Admin Credentials Without Shell Access
+
+If the password is lost, you do not need shell access to the container:
+
+1. Open the Dokploy environment variables for the `api` service.
+2. Set `ADMIN_RESET_KEY` to a new non-empty value.
+3. Redeploy the `api` service.
+4. Read the newly generated password from the API startup logs.
+5. Log in and complete the forced password change flow.
+
+If you want to reuse the same reset key value later, first set `ADMIN_RESET_KEY=` and redeploy once. That persists an empty last-applied key so the same non-empty value can trigger a future reset again.
+
+### Step 7 — Updating to a New Version
 
 1. Open the application in Dokploy.
 2. Click **Redeploy** (or configure auto-deploy on push in the **Git** tab).
@@ -147,10 +165,11 @@ If you run Docker Compose directly on a server:
 ```bash
 export JWT_SECRET=your-super-secret-jwt-key-min-32-chars
 export CORS_ORIGINS=https://admin.yoursite.com,https://yoursite.com
-export ADMIN_LOGIN=admin
 export PUBLIC_API_URL=https://api.yoursite.com
 export PUBLIC_CLIENT_URL=https://yoursite.com
 export REVALIDATE_SECRET=some-random-secret
+export ADMIN_RESET_KEY=
+export COOKIE_DOMAIN=.yoursite.com
 ```
 
 ### 2. Build and start

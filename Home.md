@@ -53,7 +53,7 @@
 
 ## Key Features
 
-- **Single-admin authentication** — credentials in `.env`, secured with JWT + httpOnly cookies
+- **Single-admin authentication** — credentials are stored in the database, generated on first run or reset, and secured with JWT + httpOnly cookies
 - **Multilingual pages** — add any number of languages; every page has per-language translations
 - **Block-based editor** — rich-text content via TipTap with image support
 - **Collections** — define custom data structures with typed fields and manage entries
